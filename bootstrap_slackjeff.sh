@@ -3,16 +3,19 @@
 #-------------------------------------------------------------------------------#
 # Autor       : Jefferson Carneiro <slackjeff@slackjeff.com.br>
 # Script      : bootstrap_slackjeff.sh
-# Versão      : 1.1
 # Descrição   : Script de pós-instalação para configuração do ambiente de 
 #               trabalho, incluindo dotfiles, Flatpaks, Homebrew e ferramentas.
 # Criado      : 24/07/2026
 # Modificado  : 25/07/2026
 #
 # Changelog   :
+#   v1.2 (26/07/2026)
+#     - Melhorado verificações com builtin do próprio bash.
+#
 #   v1.1.0 (25/07/2026)
 #     - Adicionado suporte ao Homebrew.
 #     - Adicionada instalação de Nerd Fonts para suporte ao Starship.
+#
 #-------------------------------------------------------------------------------#
 set -euo pipefail
 
@@ -20,7 +23,7 @@ set -euo pipefail
 # Variaveis
 #--------------------------------#
 export PRG="bootstrap_slackjeff"
-export VERSION="1.1"
+export VERSION="1.2"
 
 #-------------------------- LISTAS
 #
@@ -198,7 +201,7 @@ function homebrew_pkg_install()
 	
 	# Se o pacote starship for instalado, precisamos
 	# fazer ajustes.
-	if grep -q "starship" <<< "${homebrew_pkgs[@]}"; then
+	if [[ "${homebrew_pkgs[@]}" =~ 'starship' ]] ; then
 		echo 'eval "$(starship init bash)"' >> "${HOME}/.bashrc"
 		# Configure o tema. Veja mais em:
 		# https://starship.rs/guide/
