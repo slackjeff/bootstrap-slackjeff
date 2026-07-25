@@ -1,4 +1,4 @@
-# Deploy Workstation Slackjeff
+# Bootstrap Workstation Slackjeff
 
 Script de pós-instalação para configuração do meu ambiente de 
 trabalho, incluindo dotfiles, Flatpaks, Homebrew, starship fontes e ferramentas extras.
